@@ -21,7 +21,7 @@ img,video,svg{display:block;max-width:100%}
 img{height:auto}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
-button,a,summary,label{touch-action:manipulation}
+button,a,summary,label{touch-action:pan-y}
 button,summary,label{-webkit-user-select:none;user-select:none}
 a{color:inherit;text-underline-offset:6px;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
