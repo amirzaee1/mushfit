@@ -1,4 +1,8 @@
 :root{--w:100vw}
+/* the page is as wide as the screen and stays there: a finger moves it up and down only, no pinch, no zoom by two taps (a page left a little enlarged slides left and right) */
+html{overflow-x:hidden;overscroll-behavior-x:none}
+html,dialog,.sheet{touch-action:pan-y}
+body{overflow-x:clip}
 @font-face{font-family:Vazir;src:url(fonts/Regular.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:Vazir;src:url(fonts/Bold.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:Vazir;src:url(fonts/Black.woff) format("woff");font-weight:900;font-display:swap}
@@ -40,7 +44,7 @@ button:active>.play{transform:scale(.97)}
 .soft svg{width:22px;height:22px}
 
 /* ---------- every scene is one picture and one thought ---------- */
-.room,.people,.photos,.inside,.doc{min-height:100vh;min-height:100svh}
+.room{min-height:100vh;min-height:100svh}
 .reel{display:block;position:relative;overflow:hidden}
 .reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 100%)}
 .reel video{opacity:0;transition:opacity var(--fade,.9s)}
@@ -87,8 +91,8 @@ button:active>.play{transform:scale(.97)}
 .taste input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
 
 /* ---------- a customer, in her own words ---------- */
-.people{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:42px;padding:22px 22px calc(104px + env(safe-area-inset-bottom));background:var(--ink);color:#fff6e3;text-align:center}
-.face{position:relative;display:block;width:min(calc(var(--w)*0.66),(100vh - 316px)*.7,420px);width:min(calc(var(--w)*0.66),(100svh - 316px)*.7,420px);min-width:150px;aspect-ratio:7/10}
+.people{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:42px;padding:14px 22px 6px;background:var(--ink);color:#fff6e3;text-align:center}
+.face{position:relative;display:block;width:min(calc(var(--w)*0.82),(100vh - 316px)*.7,420px);width:min(calc(var(--w)*0.82),(100svh - 316px)*.7,420px);min-width:150px;aspect-ratio:7/10}
 .face .reel{height:100%;border-radius:24px}
 .face .play{position:absolute;inset-inline-start:50%;bottom:-26px;transform:translateX(50%)}
 .face:active>.play{transform:translateX(50%) scale(.97)}
@@ -96,7 +100,7 @@ button:active>.play{transform:scale(.97)}
 .people :focus-visible{outline-color:#fff6e3}
 
 /* ---------- before and after: the photos themselves, untouched ---------- */
-.photos{display:flex;flex-direction:column;justify-content:center;padding:22px 0 calc(100px + env(safe-area-inset-bottom));background:var(--ground)}
+.photos{padding:14px 0 0;background:var(--ground)}
 .photos h2{margin-bottom:14px}
 .photos .rows{gap:18px;padding-bottom:22px}
 .print{display:block;padding:10px 10px 0;border-radius:22px;background:#fff;box-shadow:0 14px 26px -18px #4a2c1299}
@@ -104,7 +108,7 @@ button:active>.play{transform:scale(.97)}
 .print span{display:block;padding:6px 0 8px;text-align:center;font:400 21px/1.5 var(--head)}
 
 /* ---------- three looks from close up ---------- */
-.inside{padding:10px 0 calc(96px + env(safe-area-inset-bottom));background:var(--paper)}
+.inside{padding:10px 0 0;background:var(--paper)}
 .inside h2{margin-bottom:8px}
 .pick{display:flex;width:100%;min-height:clamp(154px,(100vh - 180px)/3,216px);min-height:clamp(154px,(100svh - 180px)/3,216px);border-radius:22px;overflow:hidden;background:var(--wall);text-align:start}
 .pick .reel{flex:none;width:min(clamp(130px,(100vh - 180px)*.28,181px),var(--w) - 222px);width:min(clamp(130px,(100svh - 180px)*.28,181px),var(--w) - 222px);--at:50% 48%}
@@ -117,7 +121,7 @@ button:active>.play{transform:scale(.97)}
 .pick:focus-visible{outline-offset:-5px}
 
 /* ---------- the doctor ---------- */
-.doc{display:flex;flex-direction:column;background:var(--ground);padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.doc{min-height:min(100vh - 76px,calc(var(--w)*1.25) + 160px);min-height:min(100svh - 76px,calc(var(--w)*1.25) + 160px);display:flex;flex-direction:column;background:var(--ground);padding-bottom:24px}
 .shot{position:relative;display:block;width:100%;overflow:hidden;background:#0d3f86}
 .shot .reel{position:absolute;inset:0}
 .shot .play{position:absolute;inset-inline-end:10px;bottom:8px;background:#fffdf7}
@@ -125,14 +129,14 @@ button:active>.play{transform:scale(.97)}
 .doc .words{padding:20px 22px 0}
 .doc p{margin-top:8px}
 
-/* one scene melts into the next: strips of colour between the scenes, and soft edges on the pictures */
-.melt{position:relative;z-index:1;height:clamp(170px,30vh,250px);height:clamp(170px,30svh,250px);pointer-events:none}
-.melt.faint{height:72px}
-#to-doctor{position:static}
-.melt.over{margin-top:-60px}
+/* one scene melts into the next: short strips of colour between the scenes, and soft edges on the pictures; the next words already stand on the end of a strip (long bare strips read as empty space) */
+.melt{position:relative;z-index:1;height:200px;margin-bottom:-90px;pointer-events:none}
+.melt.faint{height:60px;margin-bottom:0}
+#to-doctor{position:static;height:84px}
+#to-drops{z-index:2;height:196px;margin-bottom:-56px}
+.people>*,.photos>*,.order>*,.more>*{position:relative;z-index:2}
 .room::after,.five-in::after,.doc .shot::after{content:"";position:absolute;inset:auto 0 0;height:64px;background:var(--end);pointer-events:none;-webkit-mask-image:linear-gradient(#00000000,#0000000b,#00000028,#00000051,#00000080,#000000ae,#000000d7,#000000f4,#000000ff);mask-image:linear-gradient(#00000000,#0000000b,#00000028,#00000051,#00000080,#000000ae,#000000d7,#000000f4,#000000ff)}
 .room::after{z-index:-1}
-.doc{padding-top:clamp(0px,(100vh - 700px)*.4,60px);padding-top:clamp(0px,(100svh - 700px)*.4,60px)}
 .doc .shot{margin-top:-74px}
 .doc .shot .reel{--at:50% 0}
 .doc .shot::before{content:"";position:absolute;inset:0 0 auto;z-index:1;height:156px;background:var(--dawn);pointer-events:none}
@@ -171,7 +175,7 @@ body{transition:--ink .45s,--soft .45s,--fill .45s,--ground .45s,--tone .45s,--l
 }
 
 /* ---------- everything else waits behind its name ---------- */
-.more{padding-block:64px 104px}
+.more{padding-block:14px 104px}
 .more>details{border-top:1.5px solid var(--line)}
 .more>details:last-of-type{border-bottom:1.5px solid var(--line)}
 .more>details{scroll-margin-top:10px}
@@ -256,7 +260,10 @@ dialog :focus-visible{outline-color:#fff}
 .p-act{padding:6px 14px calc(12px + env(safe-area-inset-bottom));display:grid;justify-items:center}
 .p-act .buy{flex-direction:row;gap:.3em;width:100%;max-width:440px;background:var(--tone);color:var(--ink)}
 #photo[open]{display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:start}
-#photo img{width:100%;height:100%;object-fit:contain}
+#photo .pan{display:grid;grid-template:100%/100%;width:100%;overflow:auto;overscroll-behavior:contain;direction:ltr;touch-action:pan-x pan-y}
+#photo img{max-width:100%;max-height:100%;margin:auto;cursor:zoom-in}
+#photo img.big{width:min(250%,1400px);max-width:none;max-height:none;cursor:zoom-out}
+#photo p{padding:10px 22px calc(16px + env(safe-area-inset-bottom));justify-self:center;font-weight:700}
 .voice{position:fixed;inset:auto 0 0;z-index:7;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--ink);color:#fff}
 .voice audio{grid-column:1/-1;width:100%;height:46px}
 .voice button{width:48px;height:48px;display:grid;place-items:center}
@@ -268,11 +275,11 @@ dialog :focus-visible{outline-color:#fff}
  :root{--w:430px}
  html{background:radial-gradient(75% 130% at 100% 20%,#f8eedc,#e9dcc6 55%,#cdbfa9) fixed}
  body{position:relative;width:var(--w);margin-inline:auto;box-shadow:0 0 90px -24px #43200f99}
- .room,.people,.photos,.inside,.doc{min-height:min(100vh,1100px);min-height:min(100svh,1100px)}
+ .room{min-height:min(100vh,1100px);min-height:min(100svh,1100px)}
  .dock{inset-inline:0;width:calc(var(--w) - 24px);margin-inline:auto}
  .voice,#player{width:var(--w);margin-inline:auto}
 }
 @media(max-height:600px){.room .reel{--at:50% 100%}.say{padding-top:calc(46px + env(safe-area-inset-top))}.say h1,.say h2{font-size:clamp(27px,5.600vh,34px);font-size:clamp(27px,5.600svh,34px)}.ask{font-size:17px;line-height:1.6;margin-top:4px}}
-@media(max-height:420px) and (orientation:landscape){.room,.people,.photos,.inside,.doc{min-height:560px}}
+@media(max-height:420px) and (orientation:landscape){.room,.doc{min-height:560px}}
 @media(hover:hover) and (pointer:fine){.buy:hover{background:color-mix(in srgb,var(--fill) 86%,#000)}.p-act .buy:hover{background:#fff}.reel img,.reel video{transition:opacity var(--fade,.9s),scale .7s var(--ease)}button:hover>.reel>*{scale:1.03}.poster img{transition:scale .5s var(--ease)}.poster:hover img{scale:1.03}.soft:hover{border-color:var(--ink)}summary:hover{color:var(--fill)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}

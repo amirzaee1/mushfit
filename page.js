@@ -129,6 +129,9 @@ $$('[data-zoom]').forEach(b => b.addEventListener('click', () => {
 $('#photo-close').addEventListener('click', leave);
 photo.addEventListener('cancel', e => { e.preventDefault(); leave() });
 photo.addEventListener('close', () => { back?.focus?.({ preventScroll: true }); if (history.state?.photo) leave() });
+const pan = $('.pan', photo), pic = $('img', pan), size = big => { pic.classList.toggle('big', big); $('p', photo).textContent = big ? 'با انگشت جابه‌جاش کن' : 'بزن روی عکس، بزرگ می‌شه' };
+pic.addEventListener('click', e => { const r = pic.getBoundingClientRect(), x = (e.clientX - r.x) / r.width, y = (e.clientY - r.y) / r.height; size(!pic.classList.contains('big')); pan.scrollTo(x * pan.scrollWidth - pan.clientWidth / 2, y * pan.scrollHeight - pan.clientHeight / 2) });
+photo.addEventListener('close', () => size(false));
 
 /* ---------- sound only ---------- */
 const bar = $('#bar'), voice = $('audio', bar), voices = { guide: 'هر سه فیلم، فقط صدا' };
