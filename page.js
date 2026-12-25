@@ -35,7 +35,7 @@ const roll = r => {
   const v = $('video', r);
   if (!v || v.ended) return;
   v.play().catch(e => e.name === 'NotAllowedError' && rest(r));
-  setTimeout(() => v.played.length || rest(r), 5000); // a slow line: the last picture tells the story by itself
+  setTimeout(() => { if (!v.played.length && onScreen.has(r)) $('img', r).src = r.dataset.last }, 5000); // a slow line: the last picture tells the story until the film comes
 };
 const soon = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
   if (!isIntersecting) return;
@@ -43,7 +43,8 @@ const soon = new IntersectionObserver(list => list.forEach(({ target: r, isInter
   if (lean) return rest(r);
   const v = document.createElement('video');
   v.muted = v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
-  v.onplaying = () => v.again || v.classList.add('on');
+  const under = $('img', r), first = under.src;
+  v.onplaying = () => { if (v.again) return; v.classList.add('on'); setTimeout(() => { if (under.src !== first) under.src = first }, 700) };
   const fade = r.closest('.room,.pick') ? 900 : 350; // a scene melts slowly; two faces over each other look wrong, so a person passes quickly
   v.style.setProperty('--fade', fade + 'ms');
   const again = () => { // the first picture waits under the film
