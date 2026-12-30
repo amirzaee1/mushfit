@@ -57,7 +57,8 @@ load()
 /* ---------- the films ---------- */
 const clock = s => `${s / 60 | 0}:${String(s % 60 | 0).padStart(2, '0')}`.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])
 let words = true // subtitles stay as the visitor left them
-const away = new IntersectionObserver(([e]) => { if (!e.isIntersecting) live?.v.pause() }, { threshold: .15 }) // passed by: nobody speaks from off the screen
+let stood = false // a card that opens under its row is off the screen until the page has followed it
+const away = new IntersectionObserver(([e]) => { if (e.isIntersecting) stood = true; else if (stood) live?.v.pause() }, { threshold: .15 }) // passed by: nobody speaks from off the screen
 function grow(box, was) { // the picture grows, it does not jump
   const now = box.getBoundingClientRect(), px = n => Math.round(n) + 'px'
   if (!calm.matches && Math.abs(now.height - was.height) + Math.abs(now.width - was.width) > 2) box.animate([{ width: px(was.width), height: px(was.height) }, { width: px(now.width), height: px(now.height) }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' })
@@ -150,6 +151,7 @@ function play(b) {
   v.play().catch(e => { if (e.name === 'NotAllowedError') say('halt', 'با صدا ببین') }) // opened by an address: the first tap brings the sound
   stand(me)
   grow(box, was)
+  stood = false
   away.observe(r)
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-film]'); if (b) play(b) })
@@ -160,7 +162,7 @@ document.addEventListener('play', e => { if (!e.target.muted) $$('video,audio').
 function filmHere() {
   const b = location.hash.startsWith('#film-') && $(`button[data-film="${CSS.escape(location.hash.slice(6))}"]`)
   if (!b) return false
-  for (let p = b; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true
+  for (let p = b; p; p = p.parentElement) { if (p.tagName === 'DETAILS') p.open = true; if (p.hidden) p.hidden = false }
   play(b)
   return true
 }

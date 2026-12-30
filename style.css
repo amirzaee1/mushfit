@@ -128,6 +128,16 @@ button:active>.play{transform:scale(.97)}
 .shot .play{position:absolute;inset-inline-end:10px;bottom:8px;background:#ffffff}
 .doc .shot{flex:1 1 auto;min-height:calc(44vh + 74px);min-height:calc(44svh + 74px);max-height:calc(var(--w)*1.25)}
 .doc .words{padding:20px 22px 0}
+.tale.open{display:block;grid-column:1/-1}
+.tale .f-bar{padding:0}
+/* two more voices under the expert */
+.also{background:var(--ground);padding:6px 0 30px}
+.also .rows{grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:22px 12px;padding-inline:18px}
+.also .tale{display:block}
+.also .tale .shot{width:100%;height:auto;aspect-ratio:4/5;border-radius:18px}
+.also blockquote{margin:12px 0 4px;font-weight:900;font-size:clamp(18px,calc(var(--w)*.05),22px);line-height:1.6;text-wrap:balance}
+.also p{font-size:16px;line-height:1.8;color:var(--soft)}
+.also p b{display:block;color:var(--ink)}
 .doc p{margin-top:8px}
 
 /* one scene melts into the next: short strips of colour between the scenes, and soft edges on the pictures; the next words already stand on the end of a strip (long bare strips read as empty space) */
@@ -298,3 +308,7 @@ dialog :focus-visible{outline-color:#fff}
 .hours p,.hours b{text-wrap:balance}
 .hours b{display:block;font:400 32px/1.35 var(--head)}
 .rooz .chips{justify-content:center;margin:0}
+/* the card says it opens */
+.pick .go{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:44px;margin-top:8px;padding:2px 14px;border-radius:24px;background:#101f27;color:#f2f6f7;font-weight:700;font-size:15px;white-space:nowrap}
+.pick:active .go{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){.pick .go{animation:go 2s ease-in-out infinite}@keyframes go{50%{box-shadow:0 0 0 6px #46757540}}}
