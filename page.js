@@ -1,5 +1,4 @@
 'use strict';
-const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const tastes = {
   banana: { name: 'موز', shop: 'https://nafislife.com/products/21907' },
   dill: { name: 'شوید', shop: 'https://nafislife.com/products/22113' },
@@ -21,107 +20,55 @@ pick(tastes[kept] ? kept : 'banana');
 $$('input[name=taste]').forEach(i => i.addEventListener('change', () => pick(i.value)));
 $$('[data-pick]').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick, true)));
 
-/* ---------- one sound at a time ---------- */
-document.addEventListener('play', e => { if (!e.target.muted) $$('video,audio').forEach(m => { if (m !== e.target && !m.muted) m.pause() }) }, true);
-
 /* ---------- the glass arrow: there is more below ---------- */
-$('.next').addEventListener('click', () => $('#people').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }));
+$('.next').addEventListener('click', () => $('#people').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }));
 
-/* ---------- silent films in the pictures: each plays when it is reached; its end melts into its first picture and it plays again ---------- */
-const lean = matchMedia('(prefers-reduced-motion:reduce)').matches || !!navigator.connection?.saveData; // no films by themselves
-const onScreen = new Set();
-const rest = r => { $('video', r)?.remove(); $('img', r).src = r.dataset.last };
-const roll = r => {
-  const v = $('video', r);
-  if (!v || v.ended) return;
-  v.play().catch(e => e.name === 'NotAllowedError' && rest(r));
-  setTimeout(() => { if (!v.played.length && onScreen.has(r)) $('img', r).src = r.dataset.last }, 5000); // a slow line: the last picture tells the story until the film comes
-};
-const soon = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
-  if (!isIntersecting) return;
-  soon.unobserve(r);
-  if (lean) return rest(r);
-  const v = document.createElement('video');
-  v.muted = v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
-  const under = $('img', r), first = under.src;
-  v.onplaying = () => { if (v.again) return; v.classList.add('on'); setTimeout(() => { if (under.src !== first) under.src = first }, 700) };
-  const fade = r.closest('.room,.pick') ? 900 : 350; // a scene melts slowly; two faces over each other look wrong, so a person passes quickly
-  v.style.setProperty('--fade', fade + 'ms');
-  const again = () => { // the first picture waits under the film
-    v.classList.remove('on');
-    setTimeout(() => { v.pause(); v.currentTime = v.again = 0; if (onScreen.has(r) && !player.open) roll(r) }, fade);
-  };
-  v.ontimeupdate = v.onended = () => { if (!v.again && (v.ended || fade < 900 && v.duration - v.currentTime < .4)) v.again = setTimeout(again, fade < 900 ? 0 : 1200) }; // a scene stands a moment on its last picture, a person never freezes in the middle of a word
-  v.src = r.dataset.reel; r.append(v);
-  if (onScreen.has(r)) roll(r);
-}), { rootMargin: '70% 0px' });
-const here = new IntersectionObserver(list => list.forEach(({ target: r, isIntersecting }) => {
-  if (isIntersecting) { onScreen.add(r); return roll(r) }
-  onScreen.delete(r); $('video', r)?.pause();
-}), { threshold: .5 });
-const reels = $$('[data-reel]');
-const load = () => { if (scrollY) { removeEventListener('scroll', load); reels.forEach(r => { $('img', r).loading = 'eager'; soon.observe(r) }) } } // the light pictures first, then the films: no scene stands empty on a slow line
-reels.forEach(r => here.observe(r));
-soon.observe(reels[0]); // the others wait for the first scroll: the first film has the line for itself
-addEventListener('scroll', load, { passive: true }); load();
-document.addEventListener('visibilitychange', () => document.hidden || player.open || onScreen.forEach(roll)); // back from another app: the pictures move again
-
-/* ---------- films ---------- */
-const films = {
-  what: ['توی قوطی چیه؟', 1], fiber: ['فیبر و سیری', 1], how: ['موز یا شوید؟', 1], customer: ['تجربهٔ یک مشتری', 1],
-  difference: ['فرق موز و شوید', 1], oats: ['جو دوسر با ماشفیت موز'], serving: ['با چی بخوریمش؟'], gluten: ['گلوتن داره؟'],
-};
-const player = $('#player'), film = $('#film'), line = $('#p-text'), cc = $('#p-cc'), end = $('#p-end');
-const sheet = $('#sheet');
-let back = null, words = true, now;
-const showWords = () => {
-  const t = film.textTracks[0], c = t && t.activeCues && t.activeCues[0];
-  line.textContent = words && c ? c.text.replace(/<[^>]+>/g, '') : '';
-};
-function openFilm(key, at = 0, push = true) {
-  if (!films[key]) return;
-  const [name, text] = films[key];
-  back = document.activeElement; now = key; sheet.hidden = true;
-  const own = !!$(`[data-src="${key}"]`); // these open on their own title and have their own sources
-  $('#film-name').textContent = name; $('#film-name').classList.toggle('unseen', own); $('#p-src').hidden = !own;
-  end.hidden = true; line.textContent = ''; line.hidden = cc.hidden = !text;
-  film.replaceChildren(); film.src = `media/${key}.mp4`;
-  if (text) {
-    const t = document.createElement('track');
-    Object.assign(t, { kind: 'subtitles', srclang: 'fa', label: 'فارسی', src: `media/${key}.vtt`, default: true });
-    film.append(t); t.track.mode = 'hidden'; t.track.addEventListener('cuechange', showWords);
-  }
-  if (at) film.addEventListener('loadedmetadata', () => film.currentTime = at, { once: true });
-  if (push) history.pushState({ film: key }, '', `#film-${key}`);
-  if (!player.open) player.showModal();
-  onScreen.forEach(r => $('video', r)?.pause());
-  film.play().catch(() => {});
-}
-function shut(d) { if (d.open) d.close() }
-player.addEventListener('close', () => { film.pause(); film.removeAttribute('src'); film.replaceChildren(); film.load(); onScreen.forEach(roll); back?.focus?.({ preventScroll: true }); if (history.state?.film) leave() }); // the browser closes it by itself on a repeated Back or Escape
-let leaving = false; // Back pressed twice quickly must not leave the page
-const leave = () => { if (!history.state?.film && !history.state?.photo) [player, photo].forEach(shut); else if (!leaving) { leaving = true; history.back() } };
-$('#p-close').addEventListener('click', leave);
-player.addEventListener('cancel', e => { e.preventDefault(); sheet.hidden ? leave() : fold() });
-film.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); line.textContent = ''; end.hidden = false });
-film.addEventListener('play', () => end.hidden = true);
-film.addEventListener('error', () => { if (film.getAttribute('src')) { line.hidden = false; line.textContent = 'فیلم باز نشد. اینترنتت رو چک کن و دوباره بزن.' } });
-cc.addEventListener('click', () => { words = !words; cc.setAttribute('aria-pressed', words); showWords() });
-/* sources and warnings open over the film, which waits */
-let going = false;
-function fold() { sheet.hidden = true; if (going) film.play().catch(() => {}) }
-$('#sheet-close').addEventListener('click', fold);
-$$('[data-sheet]').forEach(b => b.addEventListener('click', () => {
-  going = !film.paused; film.pause();
-  const copy = (b.dataset.sheet === 'src' ? $(`[data-src="${now}"]`) : document.getElementById(b.dataset.sheet)).cloneNode(true);
-  copy.removeAttribute('id');
-  $('#sheet-in').replaceChildren(copy); sheet.hidden = false; sheet.scrollTop = 0; $('#sheet-close').focus({ preventScroll: true });
+/* ---------- before and after: one kind at a time ---------- */
+$$('[data-show]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $$('[data-set]').forEach(x => x.hidden = x.dataset.set !== b.dataset.show);
 }));
-$('#p-again').addEventListener('click', () => { film.currentTime = 0; film.play().catch(() => {}) });
-$$('[data-film]').forEach(b => b.addEventListener('click', () => openFilm(b.dataset.film, +b.dataset.at || 0)));
+
+/* ---------- one day with it: the clock turns, the table changes ---------- */
+const HOURS = [8, 13, 16], dial = $('#dial'), foods = $$('.sky img'), says = $$('.hours p'), marks = $$('[data-hour]');
+let hour = 8, at = 0, turning, tour;
+function hands() {
+  const a = (h, r) => [100 + r * Math.sin(h * Math.PI / 6), 100 - r * Math.cos(h * Math.PI / 6)].map(n => n.toFixed(1)), end = Math.max(8.01, hour);
+  $('#h-hand').setAttribute('transform', `rotate(${hour % 12 * 30} 100 100)`);
+  $('#m-hand').setAttribute('transform', `rotate(${hour % 1 * 360} 100 100)`);
+  $('#arc').setAttribute('d', `M${a(8, 84)}A84 84 0 ${end - 8 > 6 ? 1 : 0} 1 ${a(end, 84)}`); // the part of the day that has passed
+}
+function scene(i) {
+  at = i;
+  [foods, says, marks].forEach(l => l.forEach((e, k) => e.classList.toggle('on', k === i)));
+  marks.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+function turn(i) {
+  cancelAnimationFrame(turning); scene(i);
+  const from = hour, to = HOURS[i], long = calm.matches ? 1 : 500 + 130 * Math.abs(to - from); let start;
+  const step = t => { start ??= t; const k = Math.min(1, (t - start) / long); hour = from + (to - from) * (k < .5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2); hands(); if (k < 1) turning = requestAnimationFrame(step) };
+  turning = requestAnimationFrame(step);
+}
+const mine = i => { clearInterval(tour); tour = 0; watch.disconnect(); turn(i) }; // a hand on the clock: it stops going by itself
+marks.forEach((b, i) => b.addEventListener('click', () => mine(i)));
+let grip = null; // a finger that moves sideways turns the hands; up and down stays the page's own
+dial.addEventListener('pointerdown', e => { grip = { x: e.clientX, hour, moved: false }; dial.setPointerCapture(e.pointerId) });
+dial.addEventListener('pointermove', e => {
+  if (!grip || !grip.moved && Math.abs(e.clientX - grip.x) < 8) return;
+  if (!grip.moved) { grip.moved = true; clearInterval(tour); watch.disconnect(); cancelAnimationFrame(turning) }
+  hour = Math.min(16, Math.max(8, grip.hour + (e.clientX - grip.x) / 22)); hands();
+  const i = HOURS.reduce((b, h, k) => Math.abs(h - hour) < Math.abs(HOURS[b] - hour) ? k : b, 0); if (i !== at) scene(i);
+});
+const drop = () => { if (grip?.moved) turn(at); setTimeout(() => { grip = null }) };
+dial.addEventListener('pointerup', drop); dial.addEventListener('pointercancel', drop);
+dial.addEventListener('click', () => { if (!grip?.moved) mine((at + 1) % 3) });
+const watch = new IntersectionObserver(([e]) => { clearInterval(tour); if (e.isIntersecting && !calm.matches) tour = setInterval(() => busy() || turn((at + 1) % 3), 4200) }, { threshold: .6 });
+watch.observe(dial.parentElement); hands();
 
 /* ---------- photo ---------- */
 const photo = $('#photo');
+let back = null, leaving = false; // Back pressed twice quickly must not leave the page
+const leave = () => { if (!history.state?.photo) { if (photo.open) photo.close() } else if (!leaving) { leaving = true; history.back() } };
 $$('[data-zoom]').forEach(b => b.addEventListener('click', () => {
   back = b; const img = $('img', photo); img.src = b.dataset.zoom; img.alt = $('img', b).alt;
   history.pushState({ photo: 1 }, ''); photo.showModal();
@@ -143,14 +90,14 @@ $('#voice-close').addEventListener('click', () => { voice.pause(); voice.removeA
 /* ---------- links that point inside closed sections, and the phone's back button ---------- */
 function land() {
   const id = decodeURIComponent(location.hash.slice(1));
-  if (id.startsWith('film-')) return openFilm(id.slice(5), 0, false);
+  if (filmHere()) return;
   const el = id && document.getElementById(id); if (!el) return;
   for (let p = el; p; p = p.parentElement) if (p.tagName === 'DETAILS') p.open = true;
   el.scrollIntoView({ block: 'start' });
 }
-addEventListener('popstate', () => { leaving = false; if (!history.state?.film) shut(player); if (!history.state?.photo) shut(photo); if (location.hash) land() });
+addEventListener('popstate', () => { leaving = false; if (!history.state?.photo && photo.open) photo.close() });
 addEventListener('hashchange', land);
-if (location.hash.startsWith('#film-')) { const h = location.hash; history.replaceState(null, '', location.pathname + location.search); openFilm(h.slice(6)) } else land();
+land();
 
 /* ---------- purchase bar: only while no other purchase button is on screen ---------- */
 const seen = new Set(), dock = $('#dock');

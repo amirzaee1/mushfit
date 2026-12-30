@@ -1,0 +1,30 @@
+/* ---------- a film plays in its own place: the picture grows to the film, the words and the bar stand right under it ---------- */
+.reel video.film{opacity:0;object-fit:contain;background:#101F27;transition:opacity .3s}
+.air .reel video.film{opacity:1}
+.mark{position:absolute;z-index:3;inset:auto 50% 16px auto;translate:50% 0;visibility:hidden;white-space:nowrap}
+.wait .mark,.halt .mark,.done .mark{visibility:visible}
+.mark svg{flex:none}
+.wait .mark svg{visibility:hidden}
+.wait .mark::before{content:"";position:absolute;inset-inline-start:18px;width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--go)}
+@media(prefers-reduced-motion:no-preference){.wait .mark::before{animation:round .9s linear infinite}}
+@keyframes round{to{rotate:1turn}}
+.open>.play,.open .cap,.open .reel::after,.shot.open::before,.shot.open::after{display:none!important}
+.shot.open,.face.open,.two.open{width:min(100%,(100vh - 176px)*var(--r))!important;width:min(100%,(100svh - 176px)*var(--r))!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:var(--r)!important;flex:none!important;margin-inline:auto!important}
+.pick.open{display:block;min-height:0}
+.pick.open .reel,.made .reel{width:min(100%,(100vh - 176px)*var(--r));width:min(100%,(100svh - 176px)*var(--r));height:auto;aspect-ratio:var(--r);margin-inline:auto}
+.pick.open,.made{background:#101F27;border-radius:20px;overflow:hidden}
+.made{display:block!important;width:100%!important;padding:0!important;margin-top:8px}
+.f-bar{width:100%;text-align:center}
+.f-line{min-height:58px;display:grid;place-items:center;font-size:17px;font-weight:700;line-height:1.65;padding:4px 6px;margin:0;color:inherit}
+.f-line a{color:inherit}
+.f-row{display:flex;align-items:center;gap:6px}
+.f-row button{flex:none;min-width:48px;min-height:48px;width:auto;padding:0 8px;display:grid;place-items:center;border:0;font-size:15px;font-weight:700}
+.f-row svg{width:20px;height:20px;padding:0;background:none}
+.f-cc[aria-pressed=false]{text-decoration:line-through;opacity:.7}
+.f-row time{flex:none;min-width:38px;font-size:15px}
+.f-row input[type=range]{flex:1;min-width:0;width:auto;height:48px;min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+.f-row input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,currentColor var(--p,0%),#8fa3ab66 0)}
+.f-row input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:currentColor;border:0}
+.f-row input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,currentColor var(--p,0%),#8fa3ab66 0)}
+.f-row input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:currentColor;border:0}
+.watching .dock{display:none}

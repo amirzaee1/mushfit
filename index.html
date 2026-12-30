@@ -15,6 +15,7 @@
 <link rel="preload" href="scene/four-0.webp" as="image" type="image/webp">
 <link rel="preload" href="fonts/Lalezar.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="film.css">
 </head>
 <body data-taste="banana">
 <script>try{if(sessionStorage.taste==="dill")document.body.dataset.taste="dill"}catch{}</script>
@@ -43,16 +44,26 @@
 </section>
 <div class="melt" id="to-people" aria-hidden="true"></div>
 <section class="people snap" id="people" aria-labelledby="people-h">
-  <button type="button" class="face" data-film="customer"><span class="reel" data-reel="scene/customer.mp4" data-last="scene/customer-1.webp"><img src="scene/customer-0.webp" width="448" height="640" loading="lazy" alt="یک خانم روبه‌روی دوربین گوشی از تجربه‌ش با ماشفیت می‌گه"></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدای خودش<time>۰:۵۲</time></span></button>
+  <button type="button" class="face" data-film="customer" data-ratio="7/11"><span class="reel" data-reel="scene/customer.mp4" data-last="scene/customer-1.webp"><img src="scene/customer-0.webp" width="448" height="640" loading="lazy" alt="یک خانم روبه‌روی دوربین گوشی از تجربه‌ش با ماشفیت می‌گه"></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدای خودش<time>۰:۵۲</time></span></button>
   <div class="words"><h2 id="people-h">«باعث شد که من ریزه‌خواریم رو بذارم کنار.»</h2>
     <p>یک ماه و نیم مصرف، کنار ورزش و غذای سالم.</p></div>
 </section>
 <div class="melt" id="to-photos" aria-hidden="true"></div>
 <section class="photos snap" id="photos" aria-labelledby="photos-h">
-  <h2 class="wrap" id="photos-h">قبل و بعدِ دو مشتری</h2>
-  <div class="rows">
-    <button type="button" class="print" data-zoom="media/857.jpg" aria-label="بزرگ‌نمایی عکس‌های پست ۱۹ اسفند ۱۴۰۳"><img src="media/857.jpg" width="800" height="800" loading="lazy" alt="دو عکس یک آقا، سمت راست قبل و سمت چپ بعد"><span>پست ۱۹ اسفند ۱۴۰۳</span></button>
+  <h2 class="wrap" id="photos-h">قبل و بعد</h2>
+  <div class="chips wrap" role="group" aria-label="کدوم عکس‌ها؟"><button type="button" data-show="shekam" aria-pressed="true">شکم و پهلو</button><button type="button" data-show="khanom" aria-pressed="false">خانم‌ها</button><button type="button" data-show="agha" aria-pressed="false">آقایون</button></div>
+  <div class="rows" data-set="shekam">
+    <button type="button" class="ba" data-zoom="img/qb/shekam-1.jpg"><span class="ba-pic"><img src="img/qb/shekam-1.jpg" width="1000" height="719" loading="lazy" alt="دو عکس نیم‌رخ از شکم و پهلوی یک خانم با لباس مشکی، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">یک دوره ماشفیت</span></button>
     <button type="button" class="print" data-zoom="media/836.jpg" aria-label="بزرگ‌نمایی عکس‌های پست ۲۷ دی ۱۴۰۳"><img src="media/836.jpg" width="800" height="800" loading="lazy" alt="سه عکس نیم‌رخ یک خانم با لباس‌های متفاوت"><span>پست ۲۷ دی ۱۴۰۳</span></button>
+  </div>
+  <div class="rows" data-set="khanom" hidden>
+    <button type="button" class="ba" data-zoom="img/qb/andam-1.jpg"><span class="ba-pic"><img src="img/qb/andam-1.jpg" width="1000" height="665" loading="lazy" alt="یک خانم، سمت راست قبل و سمت چپ بعد با بلوز نارنجی"><b>قبل</b><b>بعد</b></span><span class="ba-say">ماشفیت و دتاکس، دو دوره پشت سر هم</span></button>
+    <button type="button" class="ba" data-zoom="img/qb/andam-2.jpg"><span class="ba-pic"><img src="img/qb/andam-2.jpg" width="1000" height="820" loading="lazy" alt="یک خانم با همان مانتو، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">ماشفیت</span></button>
+  </div>
+  <div class="rows" data-set="agha" hidden>
+    <button type="button" class="ba" data-zoom="img/qb/andam-3.jpg"><span class="ba-pic"><img src="img/qb/andam-3.jpg" width="1000" height="868" loading="lazy" alt="یک آقای جوان، سمت راست قبل و سمت چپ بعد"><b>قبل</b><b>بعد</b></span><span class="ba-say">ماشفیت، دتاکس و کاهش اشتها، سه ماه پشت سر هم</span></button>
+    <button type="button" class="ba" data-zoom="img/qb/andam-4.jpg"><span class="ba-pic"><img src="img/qb/andam-4.jpg" width="1000" height="868" loading="lazy" alt="یک آقا، سمت راست قبل با پیراهن قرمز و سمت چپ بعد با کت"><b>قبل</b><b>بعد</b></span><span class="ba-say">ماشفیت و دتاکس کبد، کنار رژیم</span></button>
+    <button type="button" class="print" data-zoom="media/857.jpg" aria-label="بزرگ‌نمایی عکس‌های پست ۱۹ اسفند ۱۴۰۳"><img src="media/857.jpg" width="800" height="800" loading="lazy" alt="دو عکس یک آقا، سمت راست قبل و سمت چپ بعد"><span>پست ۱۹ اسفند ۱۴۰۳</span></button>
   </div>
   <p class="wrap">نتیجهٔ هر کسی به غذای کل روز و حرکتش هم بستگی داره.</p>
 </section>
@@ -60,14 +71,29 @@
 <section class="inside snap" id="films" aria-labelledby="films-h">
   <h2 class="wrap" id="films-h">توی این قوطی چه خبره؟</h2>
   <div class="rows">
-    <button type="button" class="pick" data-film="what" style="--wall:#d9c096"><span class="reel" data-reel="scene/what.mp4" data-last="scene/what-1.webp"><img src="scene/what-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>توش چیه؟</b>قارچ صدفی و جوونهٔ گندم.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم کامل<time>۰:۴۰</time></span></span></button>
-    <button type="button" class="pick" data-film="fiber" style="--wall:#f3dba0"><span class="reel" data-reel="scene/fiber.mp4" data-last="scene/fiber-1.webp"><img src="scene/fiber-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>چی‌کار می‌کنه؟</b>فیبرش آب می‌گیره، باز می‌شه و سیرتر نگهت می‌داره.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم کامل<time>۰:۵۲</time></span></span></button>
-    <button type="button" class="pick" data-film="how" style="--wall:#efe3c3"><span class="reel" data-reel="scene/how.mp4" data-last="scene/how-1.webp"><img src="scene/how-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>چقدر بخورم؟</b>یک یا دو پیمونه، قبل از غذا یا همراهش.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>فیلم کامل<time>۰:۳۶</time></span></span></button>
+    <button type="button" class="pick" data-film="what"><span class="reel" data-reel="scene/what.mp4" data-last="scene/what-1.webp"><img src="scene/what-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>توش چیه؟</b>قارچ صدفی و جوونهٔ گندم.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۴۰</time></span></span></button>
+    <button type="button" class="pick" data-film="fiber"><span class="reel" data-reel="scene/fiber.mp4" data-last="scene/fiber-1.webp"><img src="scene/fiber-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>چی‌کار می‌کنه؟</b>فیبرش آب می‌گیره، باز می‌شه و سیرتر نگهت می‌داره.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۵۲</time></span></span></button>
+    <button type="button" class="pick" data-film="how"><span class="reel" data-reel="scene/how.mp4" data-last="scene/how-1.webp"><img src="scene/how-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="cap"><b>چقدر بخورم؟</b>یک یا دو پیمونه، قبل از غذا یا همراهش.<span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>با صدا<time>۰:۳۶</time></span></span></button>
   </div>
+</section>
+<section class="rooz snap" id="rooz" aria-labelledby="rooz-h">
+  <h2 class="wrap" id="rooz-h">یه روز با ماشفیت</h2>
+  <div class="sky">
+    <img class="on" src="img/oats.jpg" width="960" height="1200" loading="lazy" alt="کاسهٔ جو دوسر با شیر، موز و توت‌فرنگی">
+    <img src="img/lunch.jpg" width="960" height="1200" loading="lazy" alt="یک بشقاب ناهار با کاسهٔ ماست و شوید کنارش">
+    <img src="img/tea.jpg" width="960" height="1200" loading="lazy" alt="یک استکان چای، ظرف بیسکوییت دورتر مونده">
+  </div>
+  <button type="button" class="dial" id="dial" aria-label="ساعت بعدی"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="ticks"><line x1="100" y1="10" x2="100" y2="23" transform="rotate(0 100 100)" class="q"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(30 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(60 100 100)"/><line x1="100" y1="10" x2="100" y2="23" transform="rotate(90 100 100)" class="q"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(120 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(150 100 100)"/><line x1="100" y1="10" x2="100" y2="23" transform="rotate(180 100 100)" class="q"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(210 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(240 100 100)"/><line x1="100" y1="10" x2="100" y2="23" transform="rotate(270 100 100)" class="q"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(300 100 100)"/><line x1="100" y1="12" x2="100" y2="18" transform="rotate(330 100 100)"/></g><g class="nums"><text x="100" y="46">۱۲</text><text x="163" y="108">۳</text><text x="100" y="170">۶</text><text x="37" y="108">۹</text></g><path id="arc" class="arc"/><line id="m-hand" class="m" x1="100" y1="112" x2="100" y2="34"/><line id="h-hand" class="h" x1="100" y1="108" x2="100" y2="56"/><circle cx="100" cy="100" r="6.500"/></svg></button>
+  <div class="hours" aria-live="polite">
+    <p class="on"><b>۸ صبح</b>یه پیمونه ماشفیت موز، توی همون شیر و جو دوسر صبحونه. روی قوطیش نوشته: منیزیم و پتاسیم.</p>
+    <p><b>۱ ظهر</b>یه پیمونه ماشفیت شوید، توی همون کاسه ماست کنار ناهار.</p>
+    <p><b>۴ عصر</b>سیر که باشی، راحت‌تر از کنار بیسکوییت رد می‌شی.</p>
+  </div>
+  <div class="chips" role="group" aria-label="ساعت"><button type="button" data-hour="0" aria-pressed="true">صبح</button><button type="button" data-hour="1" aria-pressed="false">ظهر</button><button type="button" data-hour="2" aria-pressed="false">عصر</button></div>
 </section>
 <div class="melt faint" id="to-doctor" aria-hidden="true"></div>
 <section class="doc snap" id="doctor" aria-labelledby="doctor-h">
-  <button type="button" class="shot" data-film="difference"><span class="reel" data-reel="scene/doctor.mp4" data-last="scene/doctor-1.webp"><img src="scene/doctor-0.webp" width="864" height="1080" loading="lazy" alt="آقایی با عینک و پیراهن سرمه‌ای جلوی دو قوطی ماشفیت حرف می‌زند."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>شنیدن حرفش<time>۰:۲۹</time></span></button>
+  <button type="button" class="shot" data-film="difference" data-ratio="27/31"><span class="reel" data-reel="scene/doctor.mp4" data-last="scene/doctor-1.webp"><img src="scene/doctor-0.webp" width="864" height="1080" loading="lazy" alt="آقایی با عینک و پیراهن سرمه‌ای جلوی دو قوطی ماشفیت حرف می‌زند."></span><span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg>شنیدن حرفش<time>۰:۲۹</time></span></button>
   <div class="words"><h2 id="doctor-h">موز برای صبحونه،<br>شوید برای غذا.</h2>
     <p><b>دکتر خدابخشی</b> فرقشون رو می‌گه.</p></div>
 </section>
@@ -92,14 +118,9 @@
     <p class="also" data-for="banana">برای میان‌وعده و دسر هم خوبه.</p>
     <p class="also" data-for="dill">توی دوغ، آب‌دوغ‌خیار، سوپ، املت و سالاد شیرازی هم می‌شینه.</p>
     <div class="trio" id="serve">
-    <button type="button" class="poster" data-film="oats"><img src="img/f-oats.jpg" width="540" height="960" loading="lazy" alt=""><span><svg aria-hidden="true"><use href="#i-play"/></svg>جو دوسر با موز<time>۰:۲۸</time></span></button>
-    <button type="button" class="poster" data-film="serving"><img src="img/f-serving.jpg" width="540" height="960" loading="lazy" alt=""><span><svg aria-hidden="true"><use href="#i-play"/></svg>ایده‌های شوید<time>۰:۴۵</time></span></button>
+    <button type="button" class="poster" data-film="oats" data-ratio="9/16" data-words="no"><span class="reel" data-reel="scene/oats.mp4" data-last="scene/oats-1.webp"><img src="scene/oats-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="under"><svg aria-hidden="true"><use href="#i-play"/></svg>جو دوسر با موز<time>۰:۲۸</time></span></button>
+    <button type="button" class="poster" data-film="serving" data-ratio="9/16" data-words="no"><span class="reel" data-reel="scene/serving.mp4" data-last="scene/serving-1.webp"><img src="scene/serving-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="under"><svg aria-hidden="true"><use href="#i-play"/></svg>ایده‌های شوید<time>۰:۴۵</time></span></button>
     <div><h3>یه کاسه جو دوسر</h3><ul class="dots"><li>۷ قاشق جو دوسر پرک</li><li>یه لیوان شیر</li><li>یه پیمونه ماشفیت موز</li><li>یه قاشق عسل</li><li>توت‌فرنگی برای روش</li></ul></div></div>
-    <ol class="clock" id="four">
-    <li data-for="banana"><img src="img/oats.jpg" width="960" height="1200" loading="lazy" alt="کاسهٔ جو دوسر با شیر، موز و توت‌فرنگی"><p><b>۸ صبح</b> یه پیمونه ماشفیت موز، توی همون شیر و جو دوسر صبحونه.</p></li>
-    <li data-for="dill"><img src="img/lunch.jpg" width="960" height="1200" loading="lazy" alt="یک بشقاب ناهار با کاسهٔ ماست و شوید کنارش"><p><b>۱ ظهر</b> یه پیمونه ماشفیت شوید، توی همون کاسه ماست کنار ناهار.</p></li>
-    <li><img src="img/tea.jpg" width="960" height="1200" loading="lazy" alt="یک استکان چای، ظرف بیسکوییت دورتر مونده"><p><b>۴ عصر</b> سیر که باشی، راحت‌تر از کنار بیسکوییت رد می‌شی.</p></li>
-  </ol>
     <p>فیبر کمک می‌کنه بیشتر سیر بمونی. وزن هم وقتی میاد پایین که توی کل روز کمتر کالری بگیری، و سیر موندن به همین کمک می‌کنه.</p>
   </div></details>
   <details id="use"><summary>مقدار مصرف و نگهداری</summary><div class="body">
@@ -107,14 +128,14 @@
     <p>این مقدار از راهنمای محصوله و برای هر دو طعم یکیه.</p>
   </div></details>
   <details id="gluten"><summary>گلوتن و احتیاط‌ها</summary><div class="body duo">
-    <button type="button" class="poster" data-film="gluten"><img src="img/f-gluten.jpg" width="540" height="960" loading="lazy" alt=""><span><svg aria-hidden="true"><use href="#i-play"/></svg>گلوتن داره؟<time>۰:۱۱</time></span></button>
+    <button type="button" class="poster" data-film="gluten" data-ratio="9/16" data-words="no"><span class="reel" data-reel="scene/gluten.mp4" data-last="scene/gluten-1.webp"><img src="scene/gluten-0.webp" width="480" height="854" loading="lazy" alt=""></span><span class="under"><svg aria-hidden="true"><use href="#i-play"/></svg>گلوتن داره؟<time>۰:۱۱</time></span></button>
     <div><ul class="dots stop" id="stop"><li>سلیاک داری یا باید بدون گلوتن بخوری؟ جوونهٔ گندم گلوتن داره. هیچ‌کدوم مناسبت نیست.</li><li>به یکی از ترکیباتش حساسیت داری؟ سراغ اون طعم نرو.</li><li>محدودیت مصرف پروتئین داری؟ اول با پزشکت مشورت کن.</li></ul>
       <p>ماشفیت یه محصول غذاییه. برای درمان بیماری ازش استفاده نکن.</p></div>
   </div></details>
   <details id="difference"><summary>فرق موز و شوید</summary><div class="body">
     <div class="pair"><img src="img/banana.jpg" width="1200" height="2011" loading="lazy" alt="قوطی ماشفیت موز کنار یک لیوان شیر و کاسهٔ جو دوسر"><img src="img/dill.jpg" width="1200" height="2011" loading="lazy" alt="قوطی ماشفیت شوید کنار یک کاسه ماست، خیار و شوید تازه"></div>
     <p>هر دو پودر قارچ صدفی و جوونهٔ گندم دارن.</p>
-    <dl class="versus"><div><dt>موز</dt><dd>پودر موز بهش اضافه شده. برای صبحونه، میان‌وعده و دسر.</dd></div><div><dt>شوید</dt><dd>پودر شوید بهش اضافه شده. برای ماست، سالاد، سوپ و کنار غذا.</dd></div></dl>
+    <dl class="versus"><div><dt>موز</dt><dd>پودر موز بهش اضافه شده. روی قوطیش نوشته: منیزیم و پتاسیم. برای صبحونه، میان‌وعده و دسر.</dd></div><div><dt>شوید</dt><dd>پودر شوید بهش اضافه شده. برای ماست، سالاد، سوپ و کنار غذا.</dd></div></dl>
     <p>برای مقایسهٔ فیبر، پروتئین و انرژی هر پیمونه، جدول روی قوطی همون طعم رو ببین.</p>
   </div></details>
   <details id="frank"><summary>سؤال‌های رایج</summary><div class="body">
@@ -138,28 +159,19 @@
     <div data-src="fiber"><h3>فیبر و سیری</h3><p>فیبر چیه و با آب چی‌کار می‌کنه: <a href="https://medlineplus.gov/ency/article/002470.htm" target="_blank" rel="noopener">مدلاین‌پلاس</a> و <a href="https://medlineplus.gov/ency/article/002136.htm" target="_blank" rel="noopener">فیبر محلول و نامحلول</a>. فیبر و اشتها: <a href="https://pubmed.ncbi.nlm.nih.gov/23885994/" target="_blank" rel="noopener">مرور ۱۰۷ آزمایش</a> و <a href="https://diet.mayoclinic.org/us/blog/food-energy-density-feel-full-on-fewer-calories/" target="_blank" rel="noopener">مایو کلینیک</a>. کالری و وزن: <a href="https://www.cdc.gov/healthy-weight-growth/physical-activity/" target="_blank" rel="noopener">مرکز پیشگیری بیماری آمریکا</a>. این منبع‌ها دربارهٔ فیبرن، نه برند ماشفیت.</p></div>
     <div data-src="how"><h3>موز یا شوید؟</h3><p>مقدار مصرف و نگهداری از راهنمای خود محصوله: <a href="https://nafislife.com/products/21907" target="_blank" rel="noopener">موز</a> و <a href="https://nafislife.com/products/22113" target="_blank" rel="noopener">شوید</a>.</p></div>
     <div><h3>گلوتن</h3><p><a href="https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/eating-diet-nutrition" target="_blank" rel="noopener">رژیم بدون گلوتن در سلیاک</a></p></div>
-    <div><h3>فیلم و عکس‌ها</h3><p>فیلم مشتری چهار تکه از یک فیلم بلندتره و به همون ترتیب کنار هم اومده. عکس‌های قبل و بعد: <a href="https://t.me/nafiscuns/836" target="_blank" rel="noopener">پست اول</a> و <a href="https://t.me/nafiscuns/857" target="_blank" rel="noopener">پست دوم</a>. عکس‌های آشپزخونه و غذا، بعضی صحنه‌های فیلم‌ها و صدای راوی با هوش مصنوعی ساخته شدن. بقیهٔ صحنه‌های سه‌بعدی کار خودمونه.</p></div>
+    <div><h3>فیلم و عکس‌ها</h3><p>فیلم مشتری چهار تکه از یک فیلم بلندتره و به همون ترتیب کنار هم اومده. عکس‌های قبل و بعد: <a href="https://t.me/nafiscuns/836" target="_blank" rel="noopener">پست اول</a> و <a href="https://t.me/nafiscuns/857" target="_blank" rel="noopener">پست دوم</a>. بقیهٔ قبل و بعدها از مشتری‌های همین محصولن و با اجازهٔ خودشون اومدن. عکس‌های آشپزخونه و غذا، بعضی صحنه‌های فیلم‌ها و صدای راوی با هوش مصنوعی ساخته شدن. بقیهٔ صحنه‌های سه‌بعدی کار خودمونه.</p></div>
   </div></details>
 </section>
 </main>
 
 <div class="dock" id="dock" hidden><div class="deal"><div class="mini" role="group" aria-label="طعم"><button type="button" data-pick="banana" aria-pressed="true" aria-label="موز"><img src="img/jar-banana.webp" width="24" height="40" alt=""></button><button type="button" data-pick="dill" aria-pressed="false" aria-label="شوید"><img src="img/jar-dill.webp" width="24" height="40" alt=""></button></div><a class="buy" data-buy href="https://nafislife.com/products/21907"><span>قیمت و خرید <span data-name>موز</span></span><small>۴۵۰ گرم، گلوتن داره</small></a></div></div>
 
-<dialog id="player" aria-labelledby="film-name">
-  <div class="p-top"><button type="button" class="p-back" id="p-close"><svg aria-hidden="true"><use href="#i-close"/></svg>برگشت</button><strong id="film-name"></strong><button type="button" class="p-cc" id="p-cc" aria-pressed="true">زیرنویس</button></div>
-  <div class="p-film"><video id="film" controls playsinline controlslist="nodownload"></video></div>
-  <p class="p-line" id="p-text"></p>
-  <div class="p-end" id="p-end" hidden><p>خب، کدوم به سفره‌ت می‌خوره؟</p><div role="group" aria-label="طعم"><button type="button" data-pick="banana" aria-pressed="true"><img src="img/jar-banana.webp" width="36" height="60" alt="">موز</button><button type="button" data-pick="dill" aria-pressed="false"><img src="img/jar-dill.webp" width="36" height="60" alt="">شوید</button></div><button type="button" class="again" id="p-again">دوباره ببین</button></div>
-  <div class="p-more"><button type="button" data-sheet="src" id="p-src">منبع‌ها</button><button type="button" data-sheet="stop">گلوتن و احتیاط‌ها</button></div>
-  <div class="p-act"><a class="buy" data-buy href="https://nafislife.com/products/21907">قیمت و خرید <span data-name>موز</span></a></div>
-  <div class="sheet" id="sheet" hidden><button type="button" class="p-back" id="sheet-close"><svg aria-hidden="true"><use href="#i-close"/></svg>برگشت به فیلم</button><div id="sheet-in"></div></div>
-</dialog>
-
 <dialog id="photo" aria-label="نمایش عکس"><button type="button" class="p-back" id="photo-close"><svg aria-hidden="true"><use href="#i-close"/></svg>برگشت</button><div class="pan" tabindex="0"><img alt=""></div><p>بزن روی عکس، بزرگ می‌شه</p></dialog>
 
 <aside class="voice" id="bar" hidden aria-label="پخش صدا"><strong id="voice-name"></strong><audio controls></audio><button type="button" id="voice-close" aria-label="بستن صدا"><svg aria-hidden="true"><use href="#i-close"/></svg></button></aside>
 
 <p class="unseen" id="told" role="status"></p>
+<script src="film.js" data-media="media/" defer></script>
 <script src="page.js" defer></script>
 </body>
 </html>
